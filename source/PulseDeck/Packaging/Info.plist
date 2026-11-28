@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.pulsedeck.app</string>
+    <key>CFBundleExecutable</key>
+    <string>PulseDeck</string>
+    <key>CFBundleName</key>
+    <string>PulseDeck</string>
+    <key>CFBundleDisplayName</key>
+    <string>PulseDeck</string>
+    <key>CFBundleIconFile</key>
+    <string>PulseDeck</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>100</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>PulseDeck controls Terminal only when you explicitly choose Resume in Terminal, to open a terminal and resume the selected Claude session.</string>
+</dict>
+</plist>

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- NotifyIcon (system tray) lives in Windows Forms. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Allows compiling (not running) on macOS/Linux; real builds and runs happen on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>PulseDeck</AssemblyName>
+    <RootNamespace>PulseDeck.App</RootNamespace>
+    <ApplicationIcon>PulseDeck.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Required by the LibraryImport source generator for Win32 interop. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- WFAC010 targets WinForms apps; this WPF app reads per-monitor DPI awareness from app.manifest. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="PulseDeck.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Avoid WPF/WinForms name clashes (Application, MessageBox, Clipboard); WinForms is aliased where used. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PulseDeck.Core\PulseDeck.Core.csproj" />
+  </ItemGroup>
+</Project>

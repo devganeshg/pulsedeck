@@ -1,0 +1,62 @@
+name: Build and verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        working-directory: source/PulseDeck
+        run: ./scripts/build-app.sh "$PWD/dist/PulseDeck-ci.app" 2>&1 | tee "$RUNNER_TEMP/build-app.out"
+        shell: bash -o pipefail {0}
+      - name: Show build logs on failure
+        if: failure()
+        run: |
+          logs=$(sed -n 's/^Logs and compiler caches: //p' "$RUNNER_TEMP/build-app.out" | head -1)
+          for f in verify.log packaging-tests.log tests.log; do
+            [ -f "$logs/$f" ] && { echo "::group::$f"; tail -n 80 "$logs/$f"; echo "::endgroup::"; }
+          done
+      - name: Independent verification
+        working-directory: source/PulseDeck
+        run: |
+          ./scripts/verify-app.sh "$PWD/dist/PulseDeck-ci.app"
+          /usr/bin/codesign --verify --strict --deep "$PWD/dist/PulseDeck-ci.app"
+          /usr/bin/python3 Packaging/test-packaging.py "$PWD/dist/PulseDeck-ci.app"
+
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: source/PulseDeck.Windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test, publish app and native hook
+        run: ./scripts/publish.ps1 -Output "$env:GITHUB_WORKSPACE/artifacts/PulseDeck-win-x64"
+      - name: Smoke-test hook through PowerShell
+        run: ./scripts/smoke-test-hook.ps1 -PublishDirectory "$env:GITHUB_WORKSPACE/artifacts/PulseDeck-win-x64"
+      - name: Package
+        working-directory: ${{ github.workspace }}/artifacts
+        run: Compress-Archive -Path PulseDeck-win-x64/* -DestinationPath PulseDeck-win-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PulseDeck-win-x64
+          path: artifacts/PulseDeck-win-x64.zip
+      - name: Attach to release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: ${{ github.workspace }}/artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$env:GITHUB_REF_NAME" 2>$null
+          if ($LASTEXITCODE -ne 0) { gh release create "$env:GITHUB_REF_NAME" --title "$env:GITHUB_REF_NAME" --notes "PulseDeck $env:GITHUB_REF_NAME" }
+          gh release upload "$env:GITHUB_REF_NAME" PulseDeck-win-x64.zip --clobber

@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+app/
+**/*.log
+bin/
+obj/
+artifacts/
+*.user
+.vs/
