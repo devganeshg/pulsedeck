@@ -70,7 +70,8 @@ function Save-Region([int]$left, [int]$top, [int]$width, [int]$height, [string]$
 
 function Save-Window([string]$title, [string]$name, [int]$margin) {
     $handle = [IntPtr]::Zero
-    for ($i = 0; $i -lt 20 -and $handle -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 500; $handle = [Win]::FindWindow($null, $title) }
+    # PowerShell converts $null to "" for string parameters; NullString passes a real null class name.
+    for ($i = 0; $i -lt 20 -and $handle -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 500; $handle = [Win]::FindWindow([NullString]::Value, $title) }
     if ($handle -eq [IntPtr]::Zero) { throw "Window '$title' not found" }
     $r = New-Object Win+RECT
     [Win]::GetWindowRect($handle, [ref]$r) | Out-Null
