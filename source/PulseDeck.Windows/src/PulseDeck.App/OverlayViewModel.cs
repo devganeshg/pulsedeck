@@ -60,6 +60,20 @@ internal sealed class OverlayViewModel : Observable
     private bool _clickThrough;
     private string? _sessionError;
     private string? _status;
+    private ImageSource _headerPicture = Logo;
+
+    /// <summary>The bundled PulseDeck logo, used when no custom picture is chosen.</summary>
+    public static readonly ImageSource Logo = LoadLogo();
+
+    private static ImageSource LoadLogo()
+    {
+        var logo = new System.Windows.Media.Imaging.BitmapImage(OverlayPictureStore.LogoUri);
+        logo.Freeze();
+        return logo;
+    }
+
+    /// <summary>Shown in a circle in the overlay header: the user's picture or the PulseDeck logo.</summary>
+    public ImageSource HeaderPicture { get => _headerPicture; set => Set(ref _headerPicture, value); }
 
     public ObservableCollection<SessionRow> Sessions { get; } = [];
 

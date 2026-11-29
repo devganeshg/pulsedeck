@@ -78,6 +78,33 @@ final class TitleDragView: NSView {
     }()
     static let avatar = avatarURL.flatMap { NSImage(contentsOf: $0) }
 
+    /// The user's chosen picture when present, otherwise the bundled PulseDeck logo.
+    static func picture(from store: OverlayPictureStore) -> NSImage? {
+        store.image() ?? avatar
+    }
+
+    private let pictureStore: OverlayPictureStore
+    private var picture: NSImage?
+    private var pictureObserver: NSObjectProtocol?
+
+    init(pictureStore: OverlayPictureStore = .shared) {
+        self.pictureStore = pictureStore
+        picture = Self.picture(from: pictureStore)
+        super.init(frame: .zero)
+        pictureObserver = NotificationCenter.default.addObserver(
+            forName: OverlayPictureStore.didChange, object: pictureStore, queue: .main) { [weak self] _ in
+            guard let self else { return }
+            self.picture = Self.picture(from: self.pictureStore)
+            self.needsDisplay = true
+        }
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    deinit {
+        if let pictureObserver { NotificationCenter.default.removeObserver(pictureObserver) }
+    }
+
     override var intrinsicContentSize: NSSize { TitleIdentityLayout().size }
     override func draw(_ dirtyRect: NSRect) {
         let layout = TitleIdentityLayout(scale: window?.backingScaleFactor ?? 1)
@@ -86,7 +113,7 @@ final class TitleDragView: NSView {
         NSBezierPath(rect: bounds).addClip()
         NSGraphicsContext.saveGraphicsState()
         NSBezierPath(ovalIn: layout.avatarRect).addClip()
-        Self.avatar?.draw(in: layout.avatarRect)
+        picture?.draw(in: layout.avatarRect)
         NSGraphicsContext.restoreGraphicsState()
         (ProductIdentity.appName as NSString).draw(in: layout.titleRect,
             withAttributes: [.font: TitleIdentityLayout.font, .foregroundColor: NSColor.white])

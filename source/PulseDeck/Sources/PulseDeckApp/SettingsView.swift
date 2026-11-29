@@ -30,6 +30,7 @@ struct SettingsView: View {
                 Toggle("Compact capsule", isOn: binding(\.compact))
                 Toggle("Click-through", isOn: binding(\.clickThrough))
             }
+            OverlayPictureSection()
             Section("Toggle click-through shortcut") {
                 ShortcutRecorder(shortcut: model.preferences.shortcut, onRecord: model.setShortcut)
                     .frame(height: 32)

@@ -31,6 +31,7 @@ When several Claude Code sessions run in parallel, it's easy to miss the one tha
 - **Waiting sessions at a glance:** permission requests in red, finished turns in yellow, with project, host and how long each has waited.
 - **Live system pulse:** CPU and memory with green / yellow / red thresholds (macOS also shows GPU, frequency and temperature when the hardware exposes them; unavailable sensors show "—", never a guessed value).
 - **Stays out of your way:** compact capsule mode, adjustable opacity, and a click-through mode (**⌘⇧M** on macOS, **Ctrl+Shift+M** on Windows) that lets clicks pass to the window below.
+- **Make it yours:** choose your own picture for the overlay header in Settings, or keep the PulseDeck logo.
 - **Safe Claude Code integration:** hooks are installed only after you review a preview and confirm. Only PulseDeck's own entries are added or removed; your other settings and hooks stay untouched.
 - **Private by design:** everything stays on your machine. No network service, no telemetry, and prompts or tool output are never stored.
 
@@ -61,6 +62,8 @@ Details: [Windows README](source/PulseDeck.Windows/README.md).
 
 ### macOS 13+ (Apple Silicon)
 
+Download `PulseDeck-macos-arm64.zip` from [Releases](https://github.com/devganeshg/pulsedeck/releases), unzip it and move `PulseDeck.app` to Applications. The app is ad-hoc signed and not notarized, so the first time right-click it and choose **Open**. Or build it yourself:
+
 ```bash
 git clone https://github.com/devganeshg/pulsedeck.git
 cd pulsedeck/source/PulseDeck
@@ -68,7 +71,7 @@ cd pulsedeck/source/PulseDeck
 cp -R dist/PulseDeck.app /Applications/
 ```
 
-Launch PulseDeck, open its menu-bar item → **Settings** → **Install hooks** → review the preview → **Confirm**, then restart Claude Code or run `/hooks`. Builds are ad-hoc signed and not notarized; see [docs/RELEASE.md](docs/RELEASE.md) for signed releases.
+Launch PulseDeck, open its menu-bar item → **Settings** → **Install hooks** → review the preview → **Confirm**, then restart Claude Code or run `/hooks`. See [docs/RELEASE.md](docs/RELEASE.md) for signed releases.
 
 ## How it works
 
@@ -93,7 +96,7 @@ The Windows core logic and tests also run on macOS/Linux with `dotnet test sourc
 
 ## Project status
 
-PulseDeck works and is covered by automated tests on both platforms (251 macOS tests plus packaging checks; 82 Windows tests, a published-hook smoke test and an app launch with screenshots in CI). Some desktop behavior, such as global hotkeys, notifications, multi-monitor placement and window navigation, still benefits from more real-world testing. See [docs/PRODUCT-STATUS.md](docs/PRODUCT-STATUS.md).
+PulseDeck works and is covered by automated tests on both platforms (256 macOS tests plus packaging checks; 86 Windows tests, a published-hook smoke test and an app launch with screenshots in CI). Some desktop behavior, such as global hotkeys, notifications, multi-monitor placement and window navigation, still benefits from more real-world testing. See [docs/PRODUCT-STATUS.md](docs/PRODUCT-STATUS.md).
 
 ## Repository layout
 

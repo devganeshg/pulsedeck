@@ -7,19 +7,69 @@ namespace PulseDeck.App;
 public partial class SettingsWindow : Window
 {
     private readonly HookInstaller _installer;
+    private readonly OverlayPictureStore _picture;
     private readonly Func<Preferences> _current;
     private readonly Action<Preferences> _apply;
     private HookPreview? _pending;
     private bool _loading;
 
-    internal SettingsWindow(HookInstaller installer, Func<Preferences> current, Action<Preferences> apply)
+    internal SettingsWindow(HookInstaller installer, OverlayPictureStore picture, Func<Preferences> current, Action<Preferences> apply)
     {
         InitializeComponent();
         _installer = installer;
+        _picture = picture;
         _current = current;
         _apply = apply;
         Load();
         RefreshHookStatus();
+        RefreshPicture();
+        _picture.Changed += RefreshPicture;
+        Closed += (_, _) => _picture.Changed -= RefreshPicture;
+    }
+
+    private void RefreshPicture()
+    {
+        PicturePreview.ImageSource = _picture.LoadCustom() ?? OverlayViewModel.Logo;
+        ResetPicture.IsEnabled = _picture.IsCustom;
+    }
+
+    private void ShowPictureError(string? message)
+    {
+        PictureError.Text = message ?? "";
+        PictureError.Visibility = message is null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void ChoosePicture_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Choose overlay picture",
+            Filter = "Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff;*.ico;*.heic;*.webp|All files|*.*",
+            CheckFileExists = true,
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            _picture.SetPicture(dialog.FileName);
+            ShowPictureError(null);
+        }
+        catch (Exception ex) when (ex is OverlayPictureException or IOException or UnauthorizedAccessException)
+        {
+            ShowPictureError(ex.Message);
+        }
+    }
+
+    private void ResetPicture_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            _picture.Reset();
+            ShowPictureError(null);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            ShowPictureError(ex.Message);
+        }
     }
 
     private void Load()

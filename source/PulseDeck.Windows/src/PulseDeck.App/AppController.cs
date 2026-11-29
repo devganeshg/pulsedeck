@@ -17,6 +17,7 @@ internal sealed class AppController : IDisposable
     private readonly NotificationDeduper _deduper = new();
     private readonly HookInstaller _installer =
         new(helperSource: Path.Combine(AppContext.BaseDirectory, ProductIdentity.HelperFileName));
+    private readonly OverlayPictureStore _picture = new();
     private SessionStore? _store;
     private GlobalHotKey? _hotKey;
     private FileSystemWatcher? _watcher;
@@ -45,6 +46,8 @@ internal sealed class AppController : IDisposable
         _tray.Quit += () => Application.Current.Shutdown();
 
         _timer.Tick += async (_, _) => await TickAsync();
+        _picture.Changed += RefreshPicture;
+        RefreshPicture();
         SystemEvents_DisplaySettingsChanged();
         Microsoft.Win32.SystemEvents.DisplaySettingsChanged += (_, _) => _overlay.Dispatcher.Invoke(SystemEvents_DisplaySettingsChanged);
     }
@@ -185,6 +188,8 @@ internal sealed class AppController : IDisposable
         }
     }
 
+    private void RefreshPicture() => _model.HeaderPicture = _picture.LoadCustom() ?? OverlayViewModel.Logo;
+
     private void ShowSettings()
     {
         if (_settings is { IsLoaded: true })
@@ -192,7 +197,7 @@ internal sealed class AppController : IDisposable
             _settings.Activate();
             return;
         }
-        _settings = new SettingsWindow(_installer, () => _preferences, Apply);
+        _settings = new SettingsWindow(_installer, _picture, () => _preferences, Apply);
         _settings.Closed += (_, _) => _settings = null;
         _settings.Show();
         _settings.Activate();

@@ -16,6 +16,7 @@ Built with **.NET 8 + WPF**. It shares the same behavior rules as the macOS app 
 | Notifications | Optional tray notification when a session starts waiting (off by default, one per wait). |
 | Hook installer | Settings → **Preview install** → review → **Confirm**. Only PulseDeck-owned entries are added or removed. |
 | Tray icon | Show/hide, click-through, compact, settings, quit. |
+| Overlay picture | Settings → **Choose picture…** shows your own image in the overlay header (cropped to a square, stored as a 256 px PNG). **Reset to PulseDeck logo** restores the default. |
 | Start with Windows | Optional, per-user (`HKCU\...\Run`), only when you tick the box. |
 
 Not in this release (planned): GPU usage, CPU temperature and frequency, focusing the exact VS Code or terminal window, a configurable shortcut editor.
@@ -57,6 +58,8 @@ If session updates stop after a Claude Code update or a settings/profile switch,
 | `%LOCALAPPDATA%\PulseDeck\sessions.json` | Session state (versioned, size-limited, written atomically under a lock file) |
 | `%LOCALAPPDATA%\PulseDeck\pulsedeck-hook.exe` | Installed hook helper |
 | `%LOCALAPPDATA%\PulseDeck\settings.last-backup.json` | Your Claude settings before the last PulseDeck change |
+| `%LOCALAPPDATA%\PulseDeck\overlay-picture.png` | Your chosen overlay picture, if any (256 px copy; the original is never kept) |
+| `%LOCALAPPDATA%\PulseDeck\crash.log` | Exception details if the app ever stops unexpectedly (no session data) |
 | `%APPDATA%\PulseDeck\settings.json` | PulseDeck preferences and window position |
 | `%USERPROFILE%\.claude\settings.json` | Claude Code settings (changed only after you confirm a preview) |
 

@@ -19,6 +19,7 @@ function Invoke-Checked([string[]]$Arguments) {
 }
 
 Invoke-Checked @('test', "$root\tests\PulseDeck.Core.Tests\PulseDeck.Core.Tests.csproj", '-c', 'Release')
+Invoke-Checked @('test', "$root\tests\PulseDeck.App.Tests\PulseDeck.App.Tests.csproj", '-c', 'Release')
 
 Invoke-Checked @('publish', "$root\src\PulseDeck.App\PulseDeck.App.csproj", '-c', 'Release', '-r', $Runtime,
     '--self-contained', 'true', '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true',

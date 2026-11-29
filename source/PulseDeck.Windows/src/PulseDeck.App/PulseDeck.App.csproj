@@ -21,6 +21,9 @@
     <Resource Include="PulseDeckLogo.png" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="PulseDeck.App.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Avoid WPF/WinForms name clashes (Application, MessageBox, Clipboard); WinForms is aliased where used. -->
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
