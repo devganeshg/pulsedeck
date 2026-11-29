@@ -7,6 +7,10 @@ on:
 jobs:
   macos:
     runs-on: macos-15
+    permissions:
+      contents: read
+      id-token: write      # build attestations (tags only)
+      attestations: write
     steps:
       - uses: actions/checkout@v4
       - name: Build and test
@@ -35,9 +39,18 @@ jobs:
         with:
           name: PulseDeck-macos-arm64
           path: PulseDeck-macos-arm64.zip
+      - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: PulseDeck-macos-arm64.zip
 
   windows:
     runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write      # build attestations (tags only)
+      attestations: write
     defaults:
       run:
         shell: pwsh
@@ -58,6 +71,11 @@ jobs:
         with:
           name: PulseDeck-win-x64
           path: artifacts/PulseDeck-win-x64.zip
+      - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: artifacts/PulseDeck-win-x64.zip
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

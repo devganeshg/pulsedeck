@@ -4,10 +4,23 @@ PulseDeck floats your Claude Code sessions and system load on your desktop: see 
 
 | Platform | File | Notes |
 |---|---|---|
-| Windows 10 / 11 (x64) | `PulseDeck-win-x64.zip` | Extract and run `PulseDeck.exe`. Self-contained; no .NET install needed. Not code-signed yet: SmartScreen may ask **More info → Run anyway**. |
-| macOS 13+ (Apple Silicon) | `PulseDeck-macos-arm64.zip` | Unzip and move `PulseDeck.app` to Applications. Ad-hoc signed, not notarized: right-click → **Open** the first time, or build from source. |
+| Windows 10 / 11 (x64) | `PulseDeck-win-x64.zip` | Extract and run `PulseDeck.exe`. Self-contained; no .NET install needed. |
+| macOS 13+ (Apple Silicon) | `PulseDeck-macos-arm64.zip` | Unzip and move `PulseDeck.app` to Applications. |
 
-`SHA256SUMS.txt` lists checksums for both files.
+### First launch
+
+The builds aren't signed with a paid developer certificate yet, so your OS asks once before opening them:
+
+- **macOS:** open PulseDeck, click **Done** on the warning, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+- **Windows:** on the "Windows protected your PC" screen, click **More info → Run anyway**.
+
+### Verify your download
+
+Both files were built by this repository's public GitHub Actions workflow and carry a signed build attestation. `SHA256SUMS.txt` lists their checksums.
+
+```bash
+gh attestation verify PulseDeck-macos-arm64.zip --repo devganeshg/pulsedeck
+```
 
 ## Get started
 

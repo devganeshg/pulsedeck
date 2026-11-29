@@ -130,7 +130,7 @@ class PackagingTests(unittest.TestCase):
             "CFBundleIdentifier": "local.pulsedeck.app",
             "CFBundleExecutable": "PulseDeck", "CFBundleName": "PulseDeck", "CFBundleDisplayName": "PulseDeck",
             "CFBundleIconFile": "PulseDeck",
-            "CFBundleShortVersionString": "1.0.2", "CFBundleVersion": "102",
+            "CFBundleShortVersionString": "1.0.3", "CFBundleVersion": "103",
             "LSMinimumSystemVersion": "13.0", "LSUIElement": True,
         }.items():
             self.assertEqual(info[key], value)

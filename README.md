@@ -62,7 +62,14 @@ Details: [Windows README](source/PulseDeck.Windows/README.md).
 
 ### macOS 13+ (Apple Silicon)
 
-Download `PulseDeck-macos-arm64.zip` from [Releases](https://github.com/devganeshg/pulsedeck/releases), unzip it and move `PulseDeck.app` to Applications. The app is ad-hoc signed and not notarized, so the first time right-click it and choose **Open**. Or build it yourself:
+Download `PulseDeck-macos-arm64.zip` from [Releases](https://github.com/devganeshg/pulsedeck/releases), unzip it and move `PulseDeck.app` to Applications.
+
+The app isn't notarized by Apple yet, so the first launch needs one extra step:
+
+1. Open PulseDeck. macOS says it can't verify the developer; click **Done**.
+2. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to PulseDeck, then confirm.
+
+You only do this once. Or build it yourself:
 
 ```bash
 git clone https://github.com/devganeshg/pulsedeck.git
@@ -72,6 +79,15 @@ cp -R dist/PulseDeck.app /Applications/
 ```
 
 Launch PulseDeck, open its menu-bar item → **Settings** → **Install hooks** → review the preview → **Confirm**, then restart Claude Code or run `/hooks`.
+
+### Verify your download
+
+Every release file is built by this repository's public [GitHub Actions workflow](.github/workflows/build.yml) and comes with a signed [build attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) and a checksum. To confirm a download is exactly what this repo built:
+
+```bash
+gh attestation verify PulseDeck-macos-arm64.zip --repo devganeshg/pulsedeck   # or PulseDeck-win-x64.zip
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing                              # Windows: Get-FileHash
+```
 
 ## How it works
 
@@ -100,7 +116,7 @@ PulseDeck works and is covered by automated tests on both platforms: 258 macOS t
 
 Known limitations:
 
-- Builds are not signed with a paid certificate yet: macOS needs right-click → **Open** the first time, and Windows SmartScreen may ask you to confirm.
+- Builds are not signed with a paid developer certificate yet, so the first launch shows a warning: on macOS use **System Settings → Privacy & Security → Open Anyway**, and on Windows SmartScreen choose **More info → Run anyway**. Every download can be verified, see [Verify your download](#verify-your-download).
 - GPU, frequency and temperature readings depend on what the hardware exposes; unavailable values show "—". Windows currently shows CPU and memory only.
 - Global hotkeys, notifications, multi-monitor placement and returning to the exact VS Code window still benefit from more real-world testing. Please [open an issue](https://github.com/devganeshg/pulsedeck/issues) if something misbehaves.
 
