@@ -51,6 +51,36 @@ func testHookConfigurationExactOwnershipAndApostropheQuoting() throws {
     try expect(!config.owns(["type": "command", "command": config.command, "args": ["foreign"]]), "exec-form args change command meaning")
 }
 
+/// Hooks written by the withdrawn v1.0.0 macOS build (marker `v1`) must be migrated, not duplicated.
+func testHookConfigurationMigratesWithdrawnV1Hooks() throws {
+    let config = try HookConfiguration(helperPath: fixtureHelper)
+    let withdrawn = "'\(fixtureHelper)' --pulsedeck-owned=v1 2>/dev/null || true"
+    try expect(!config.owns(["type": "command", "command": withdrawn]), "v1 hooks are not current ownership")
+    let foreign: [String: Any] = ["type": "command", "command": "echo keep me"]
+    var hooks: [String: Any] = [:]
+    for event in HookConfiguration.events {
+        var group: [String: Any] = ["hooks": [["type": "command", "command": withdrawn, "async": true, "timeout": 2]]]
+        if ["PermissionRequest", "PostToolUse", "PostToolUseFailure"].contains(event) { group["matcher"] = ".*" }
+        if event == "Notification" { group["matcher"] = "permission_prompt|idle_prompt|agent_needs_input|input_elicitation|elicitation_dialog" }
+        hooks[event] = [group]
+    }
+    hooks["Stop"] = (hooks["Stop"] as! [[String: Any]]) + [["hooks": [foreign]]]
+    let existing = try hookData(["hooks": hooks])
+
+    let installed = try config.transform(existing, operation: .install)
+    let installedText = String(decoding: installed.bytes!, as: UTF8.self)
+    try expect(!installed.isNoOp && installed.ownedCount == HookConfiguration.events.count, "install replaces v1 hooks with current ones")
+    try expect(!installedText.contains("pulsedeck-owned=v1"), "no v1 hook is left behind after install")
+    try expect(installedText.contains("echo keep me"), "foreign hooks survive migration")
+
+    let uninstalled = try config.transform(existing, operation: .uninstall)
+    let uninstalledText = String(decoding: uninstalled.bytes!, as: UTF8.self)
+    try expect(!uninstalledText.contains("pulsedeck-owned"), "uninstall removes v1 hooks too")
+    try expect(uninstalledText.contains("echo keep me"), "uninstall keeps foreign hooks")
+    let reinstalled = try config.transform(installed.bytes, operation: .install)
+    try expect(reinstalled.isNoOp, "a migrated install is idempotent")
+}
+
 /// Hooks written by earlier PulseDeck builds must stay recognized; otherwise an upgrade would duplicate
 /// them on install and leave them behind on uninstall.
 func testHookConfigurationRecognizesHooksFromEarlierBuilds() throws {

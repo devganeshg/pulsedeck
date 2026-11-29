@@ -12,17 +12,26 @@ public struct HookConfiguration {
     public static let events = ["Notification", "Stop", "UserPromptSubmit", "SessionStart", "SessionEnd",
                                 "PermissionRequest", "PostToolUse", "PostToolUseFailure"]
     public let command: String
+    /// Exact commands written by withdrawn releases for this same helper; always removed, never retained.
+    private let withdrawnCommands: Set<String>
 
     public init(helperPath: String) throws {
         guard helperPath.hasPrefix("/"), !helperPath.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }),
               URL(fileURLWithPath: helperPath).standardizedFileURL.path == helperPath else { throw Failure.invalidPath }
-        command = "'" + helperPath.replacingOccurrences(of: "'", with: "'\\''") + "' \(ProductIdentity.ownedMarker) 2>/dev/null || true"
+        let quoted = "'" + helperPath.replacingOccurrences(of: "'", with: "'\\''") + "'"
+        command = "\(quoted) \(ProductIdentity.ownedMarker) 2>/dev/null || true"
+        withdrawnCommands = Set(ProductIdentity.withdrawnMarkers.map { "\(quoted) \($0) 2>/dev/null || true" })
     }
 
     /// Only our exact shell form is owned. In particular, markers embedded in user commands
     /// or exec-form hooks with an args array confer no ownership.
     public func owns(_ hook: [String: Any]) -> Bool {
         hook["type"] as? String == "command" && hook["command"] as? String == command && hook["args"] == nil
+    }
+
+    private func isWithdrawn(_ hook: [String: Any]) -> Bool {
+        hook["type"] as? String == "command" && hook["args"] == nil &&
+            (hook["command"] as? String).map(withdrawnCommands.contains) == true
     }
 
     private func canonicalMatcher(_ event: String) -> String? {
@@ -66,6 +75,7 @@ public struct HookConfiguration {
                 let entries = group["hooks"] as! [[String: Any]]
                 var changed = false
                 let remaining = entries.compactMap { entry -> [String: Any]? in
+                    if isWithdrawn(entry) { changed = true; return nil }
                     guard owns(entry) else { return entry }
                     changed = true
                     if operation == .install, Self.events.contains(event),

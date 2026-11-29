@@ -96,7 +96,7 @@ The Windows core logic and tests also run on macOS/Linux with `dotnet test sourc
 
 ## Project status
 
-PulseDeck works and is covered by automated tests on both platforms: 257 macOS tests plus packaging checks, and 86 Windows tests plus a published-hook smoke test and an app launch with screenshots in CI.
+PulseDeck works and is covered by automated tests on both platforms: 258 macOS tests plus packaging checks, and 86 Windows tests plus a published-hook smoke test and an app launch with screenshots in CI.
 
 Known limitations:
 
