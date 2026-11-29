@@ -3,7 +3,7 @@ import PulseDeckCore
 
 func testProductIdentityPulseDeck() throws {
     try expect(ProductIdentity.appName == "PulseDeck", "PulseDeck is the user-facing product name")
-    try expect(ProductIdentity.version == "1.0.0", "the open-source release starts at version 1.0.0")
+    try expect(ProductIdentity.version == "1.0.1", "current release version")
     try expect(ProductIdentity.bundleIdentifier == "local.pulsedeck.app", "PulseDeck has a distinct local bundle identity")
     try expect(ProductIdentity.helperName == "pulsedeck-hook", "PulseDeck helper has matching product branding")
 }

@@ -39,7 +39,7 @@ private func payload(_ id: String) -> Data {
 func testHookProjectsPayloadAndOwnedMarker() throws {
     try withSessionDirectory { directory in
         let input = try inputFile(directory, payload("one")); defer { try? input.close() }
-        try finished(hook(directory, input: input, arguments: ["--pulsedeck-owned=v1"]))
+        try finished(hook(directory, input: input, arguments: ["--pulsedeck-owned=v2"]))
         let records = try SessionStore(directory: directory).read()
         try expect(records.count == 1 && records.first?.state == .waitingForReply, "helper persists projected event")
         try expect(records.first?.host == .visualStudioCode && records.first?.processID == nil && records.first?.liveness == .unknown, "allowlisted display hint, no payload/helper PID")

@@ -44,17 +44,37 @@ func testHookConfigurationPreservesForeignAndUninstallsSemantically() throws {
 
 func testHookConfigurationExactOwnershipAndApostropheQuoting() throws {
     let config = try HookConfiguration(helperPath: "/Users/O'Brien/Library/Application Support/PulseDeck/pulsedeck-hook")
-    try expect(config.command.contains("O'\\''Brien") && config.command.hasSuffix(" --pulsedeck-owned=v1 2>/dev/null || true"), "POSIX single quote escaping and silent fail-open wrapper")
-    let foreign = ["echo --pulsedeck-owned=v1", "'/other/pulsedeck-hook' --pulsedeck-owned=v1 2>/dev/null || true", config.command + " ; echo foreign", "echo " + config.command]
+    try expect(config.command.contains("O'\\''Brien") && config.command.hasSuffix(" --pulsedeck-owned=v2 2>/dev/null || true"), "POSIX single quote escaping and silent fail-open wrapper")
+    let foreign = ["echo --pulsedeck-owned=v2", "'/other/pulsedeck-hook' --pulsedeck-owned=v2 2>/dev/null || true", config.command + " ; echo foreign", "echo " + config.command]
     for command in foreign { try expect(!config.owns(["type": "command", "command": command]), "substring and same basename are not ownership") }
     try expect(config.owns(["type": "command", "command": config.command]), "exact executable plus marker")
     try expect(!config.owns(["type": "command", "command": config.command, "args": ["foreign"]]), "exec-form args change command meaning")
 }
 
+/// Hooks written by earlier PulseDeck builds must stay recognized; otherwise an upgrade would duplicate
+/// them on install and leave them behind on uninstall.
+func testHookConfigurationRecognizesHooksFromEarlierBuilds() throws {
+    let config = try HookConfiguration(helperPath: fixtureHelper)
+    let released = "'\(fixtureHelper)' --pulsedeck-owned=v2 2>/dev/null || true"
+    try expect(config.command == released, "the owned command shape and marker must not change between releases")
+    var hooks: [String: Any] = [:]
+    for event in HookConfiguration.events {
+        var group: [String: Any] = ["hooks": [["type": "command", "command": released, "async": true, "timeout": 2]]]
+        if ["PermissionRequest", "PostToolUse", "PostToolUseFailure"].contains(event) { group["matcher"] = ".*" }
+        if event == "Notification" { group["matcher"] = "permission_prompt|idle_prompt|agent_needs_input|input_elicitation|elicitation_dialog" }
+        hooks[event] = [group]
+    }
+    let existing = try hookData(["hooks": hooks])
+    let install = try config.transform(existing, operation: .install)
+    try expect(install.isNoOp && install.ownedCount == HookConfiguration.events.count, "earlier-build hooks count as installed, with no duplicates")
+    let uninstall = try config.transform(existing, operation: .uninstall)
+    try expect(uninstall.ownedCount == 0, "uninstall removes earlier-build hooks")
+}
+
 func testHookConfigurationRemovesOnlyOwnedEntriesAndOldCopies() throws {
     let config = try HookConfiguration(helperPath: fixtureHelper)
     let own: [String: Any] = ["type": "command", "command": config.command, "timeout": 1]
-    let foreign: [String: Any] = ["type": "command", "command": "echo --pulsedeck-owned=v1"]
+    let foreign: [String: Any] = ["type": "command", "command": "echo --pulsedeck-owned=v2"]
     let before = try hookData(["hooks": ["Stop": [["matcher": "", "extra": 7, "hooks": [own, foreign, own]], ["hooks": []]], "Future": [["hooks": [own]]]]])
     let removed = try hookJSON(config.transform(before, operation: .uninstall).bytes!)
     let hooks = removed["hooks"] as! [String: [[String: Any]]]

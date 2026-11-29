@@ -33,6 +33,7 @@ let tests: [(name: String, run: () throws -> Void)] = [
     ("HookConfiguration.schemaAndIdempotence", testHookConfigurationSchemaAndIdempotence),
     ("HookConfiguration.preservesForeignAndUninstallsSemantically", testHookConfigurationPreservesForeignAndUninstallsSemantically),
     ("HookConfiguration.exactOwnershipAndApostropheQuoting", testHookConfigurationExactOwnershipAndApostropheQuoting),
+    ("HookConfiguration.recognizesHooksFromEarlierBuilds", testHookConfigurationRecognizesHooksFromEarlierBuilds),
     ("HookConfiguration.removesOnlyOwnedEntriesAndOldCopies", testHookConfigurationRemovesOnlyOwnedEntriesAndOldCopies),
     ("HookConfiguration.rejectsMalformedWithoutRewrite", testHookConfigurationRejectsMalformedWithoutRewrite),
     ("MetricMath.percentBelow60IsNormal", testPercentBelow60IsNormal),

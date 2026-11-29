@@ -135,7 +135,7 @@ func testHookInstallerRefusesSupportSymlinkAndForeignHelper() throws {
 }
 func testHookInstallerUninstallPreservesForeignAndLeavesHelperExplicitly() throws {
     try withHookInstaller { installer, settings, support, _ in
-        let original = try hookData(["hooks": ["Stop": [["hooks": [["type": "command", "command": "foreign --pulsedeck-owned=v1"]]]]], "env": ["secret": "local"]])
+        let original = try hookData(["hooks": ["Stop": [["hooks": [["type": "command", "command": "foreign --pulsedeck-owned=v2"]]]]], "env": ["secret": "local"]])
         try seedHookSettings(settings, original)
         try installer.apply(installer.preview(.install))
         let preview = try installer.preview(.uninstall)

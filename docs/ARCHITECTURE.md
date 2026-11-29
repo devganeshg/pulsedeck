@@ -1,6 +1,6 @@
-# Current Architecture
+# macOS Architecture
 
-This document describes the source snapshot included in the 2026-11-25 handoff. The user-facing app name is **PulseDeck**.
+This document describes the macOS app in `source/PulseDeck/`. The Windows app's structure is described in the [Windows README](../source/PulseDeck.Windows/README.md#project-layout).
 
 ## Technology and deployment
 
@@ -78,7 +78,7 @@ The store matches both session identity and `stateChangedAt`. Therefore it delet
 
 ## Hooks and settings safety
 
-`CoreHookConfiguration` is a pure settings transformation. `MacHookInstaller` handles protected filesystem operations and preview/apply behavior. Ownership requires the exact PulseDeck command shape with `--pulsedeck-owned=v1`; unrelated hooks and settings must survive install and uninstall. Invalid settings are rejected rather than rewritten.
+`CoreHookConfiguration` is a pure settings transformation. `MacHookInstaller` handles protected filesystem operations and preview/apply behavior. Ownership requires the exact PulseDeck command shape with `--pulsedeck-owned=v2` (unchanged across releases so existing hooks stay recognized); unrelated hooks and settings must survive install and uninstall. Invalid settings are rejected rather than rewritten.
 
 The app never applies hook changes at launch or during a status refresh. Only the confirmation path applies a preview.
 
@@ -92,4 +92,4 @@ Notification deduplication uses session identity and state-change information. C
 
 ## Portability boundary
 
-`PulseDeckCore` contains the most directly translatable behavior, but it is Swift rather than a shared cross-platform binary. A Windows implementation should port the models and tests, then replace every AppKit/Mach/IOKit/Carbon/UserNotifications integration using the mapping in `PORTING-WINDOWS.md`. The macOS `.app` and helper cannot run on Windows.
+`PulseDeckCore` holds the platform-neutral behavior (event parsing, session state machine, hook settings transformation). The Windows app in `source/PulseDeck.Windows/` ports that behavior to C# with its own tests and replaces the AppKit, Mach, IOKit, Carbon and UserNotifications integrations with Win32/WPF equivalents. The macOS `.app` and helper cannot run on Windows.
