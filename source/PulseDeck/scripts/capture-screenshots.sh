@@ -18,7 +18,7 @@ seed() { # session cwd event [notification_type] [TERM_PROGRAM]
     local extra=""
     [[ -n "${4:-}" ]] && extra=",\"notification_type\":\"$4\""
     printf '{"session_id":"%s","cwd":"%s","hook_event_name":"%s"%s}' "$1" "$2" "$3" "$extra" |
-        env TERM_PROGRAM="${5:-}" "$HOOK" --pulsedeck-owned=v1
+        env TERM_PROGRAM="${5:-}" "$HOOK" --pulsedeck-owned=v2
 }
 seed 7f3a91c2-web "/Users/dev/projects/web-app" PermissionRequest "" vscode
 seed 2b81d4e0-api "/Users/dev/projects/api-server" Stop "" vscode
