@@ -122,9 +122,19 @@ public sealed class HookConfiguration
         var ownedCount = CountOwned(hooks);
 
         if (JsonNode.DeepEquals(before, root)) return new HookChange(original, true, ownedCount);
-        var text = root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n";
+        var text = root.ToJsonString(WriteOptions) + "\n";
         return new HookChange(Encoding.UTF8.GetBytes(text), false, ownedCount);
     }
+
+    /// <summary>
+    /// Claude's settings.json is a local file, never embedded in HTML: write characters such as &amp;, '
+    /// and non-ASCII text literally instead of the default HTML-safe \uXXXX escapes.
+    /// </summary>
+    private static readonly JsonSerializerOptions WriteOptions = new()
+    {
+        WriteIndented = true,
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+    };
 
     /// <summary>Number of PulseDeck-owned entries currently present in the given settings.</summary>
     public int CountOwned(byte[]? settings) => CountOwned(ParseSettings(settings).Hooks);

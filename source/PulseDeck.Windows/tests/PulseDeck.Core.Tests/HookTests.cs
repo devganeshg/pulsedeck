@@ -101,6 +101,17 @@ public class HookConfigurationTests
         Assert.Equal($"& '{path.Replace("'", "''")}' {ProductIdentity.OwnedMarker}", config.Command);
     }
 
+    [Fact]
+    public void WritesReadableJsonWithoutHtmlEscaping()
+    {
+        var config = new HookConfiguration(Helper);
+        var original = Utf8("""{"note":"Café ünïcode — keep me","hooks":{}}""");
+        var text = Encoding.UTF8.GetString(config.Transform(original, HookOperation.Install).Bytes!);
+        Assert.Contains("\"command\": \"& '", text);
+        Assert.Contains("Café ünïcode — keep me", text);
+        Assert.DoesNotContain("\\u00", text);
+    }
+
     [Theory]
     [InlineData("relative\\pulsedeck-hook.exe")]
     [InlineData("")]

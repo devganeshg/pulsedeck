@@ -24,6 +24,7 @@ public static class Win {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string cls, string title);
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
 }
 '@
 [Win]::SetProcessDPIAware() | Out-Null
@@ -115,6 +116,8 @@ try {
     $p = Start-PulseDeck $placement
     Save-Window 'PulseDeck' 'windows-card.png' 36
     Invoke-Button 'PulseDeck' '⚙'
+    # The overlay is always on top; move it off-screen so it does not cover the Settings window.
+    [Win]::SetWindowPos([Win]::FindWindow([NullString]::Value, 'PulseDeck'), [IntPtr]::Zero, -4000, 0, 0, 0, 0x0015) | Out-Null
     Start-Sleep -Seconds 2
     Invoke-Button 'PulseDeck Settings' 'Preview install'
     Start-Sleep -Seconds 2
