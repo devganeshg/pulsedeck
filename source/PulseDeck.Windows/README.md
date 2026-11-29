@@ -88,6 +88,9 @@ Core logic and tests also build on macOS or Linux (`dotnet test tests/PulseDeck.
 
 ## Verification status
 
-Automated: Core unit tests, Release build of every project, and in CI on `windows-latest` a published-hook smoke test that pipes a payload through PowerShell exactly as Claude Code does.
+Automated in CI on `windows-latest`:
+- Core unit tests and a Release build of every project.
+- A published-hook smoke test that pipes a payload through PowerShell exactly as Claude Code does.
+- The [Screenshots workflow](../../.github/workflows/screenshots.yml): it launches the published `PulseDeck.exe` with demo sessions, checks the overlay renders, opens Settings through UI Automation, creates an install preview (which writes nothing), and captures the card, the compact capsule and Settings.
 
-Still needs checking by hand on a real Windows desktop: overlay look and dragging, click-through and Ctrl+Shift+M, tray menu, notifications, multi-monitor/DPI placement, and a full hook install with a live Claude Code session.
+Still needs checking by hand on a real Windows desktop: Ctrl+Shift+M click-through, tray menu, notifications, multi-monitor/DPI placement, and a full hook install with a live Claude Code session.

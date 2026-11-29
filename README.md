@@ -1,63 +1,117 @@
-# PulseDeck
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/pulsedeck-wordmark-dark.svg">
+    <img alt="PulseDeck" src="branding/pulsedeck-wordmark-light.svg" width="440">
+  </picture>
+</p>
 
-**Application name:** PulseDeck  
-**Platforms:** native macOS 13+ (Apple Silicon) and native Windows 10/11 (x64)
+<p align="center">
+  <strong>Claude Code sessions and system load, floating on your desktop.</strong><br>
+  See which Claude sessions are waiting for you, right next to live CPU and memory, without switching windows.
+</p>
 
-PulseDeck is a local-only floating utility that combines live performance metrics with actionable Claude Code session monitoring. It shows CPU and memory usage and the Claude sessions waiting for permission or a reply, with a global click-through toggle and standard-card/compact-capsule layouts. The macOS build also shows GPU usage, frequency and temperature when supported, plus notifications and best-effort navigation back to the originating host.
+<p align="center">
+  <a href="https://github.com/devganeshg/pulsedeck/actions/workflows/build.yml"><img alt="Build and verify" src="https://github.com/devganeshg/pulsedeck/actions/workflows/build.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-34C759"></a>
+  <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B%20Apple%20Silicon-1B2030">
+  <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-1B2030">
+</p>
 
-This repository contains the source for both platforms, approved design material, and English development documentation.
+<p align="center">
+  <img alt="PulseDeck on Windows" src="docs/screenshots/windows-card.png" width="400">
+  &nbsp;
+  <img alt="PulseDeck on macOS" src="docs/screenshots/macos-card.png" width="320">
+</p>
 
-## Repository contents
+## Why PulseDeck
+
+When several Claude Code sessions run in parallel, it's easy to miss the one that has been waiting ten minutes for a permission prompt. PulseDeck keeps a small, always-on-top card on your desktop that lists every session waiting for **permission** or a **reply**, newest first, next to a live view of system load.
+
+- **Waiting sessions at a glance:** permission requests in red, finished turns in yellow, with project, host and how long each has waited.
+- **Live system pulse:** CPU and memory with green / yellow / red thresholds (macOS also shows GPU, frequency and temperature when the hardware exposes them; unavailable sensors show "—", never a guessed value).
+- **Stays out of your way:** compact capsule mode, adjustable opacity, and a click-through mode (**⌘⇧M** on macOS, **Ctrl+Shift+M** on Windows) that lets clicks pass to the window below.
+- **Safe Claude Code integration:** hooks are installed only after you review a preview and confirm. Only PulseDeck's own entries are added or removed; your other settings and hooks stay untouched.
+- **Private by design:** everything stays on your machine. No network service, no telemetry, and prompts or tool output are never stored.
+
+## Screenshots
+
+| Windows | macOS |
+|---|---|
+| <img alt="Windows overlay card" src="docs/screenshots/windows-card.png" width="380"> | <img alt="macOS overlay card" src="docs/screenshots/macos-card.png" width="320"> |
+| <img alt="Windows compact capsule" src="docs/screenshots/windows-capsule.png" width="380"> | <img alt="macOS compact capsule" src="docs/screenshots/macos-capsule.png" width="300"> |
+
+<p align="center">
+  <img alt="Settings with the hook install preview on Windows" src="docs/screenshots/windows-settings.png" width="620"><br>
+  <em>Settings: review exactly what will change in your Claude settings before confirming.</em>
+</p>
+
+Screenshots are captured automatically by the [Screenshots workflow](.github/workflows/screenshots.yml), which launches both apps on GitHub-hosted machines with demo sessions.
+
+## Install
+
+### Windows 10 / 11
+
+1. Download `PulseDeck-win-x64.zip` from [Releases](https://github.com/devganeshg/pulsedeck/releases) (or the latest [Build and verify](https://github.com/devganeshg/pulsedeck/actions/workflows/build.yml) run's artifacts).
+2. Extract it to a folder you keep and run `PulseDeck.exe`. No .NET install is needed. The build isn't code-signed yet, so SmartScreen may ask you to confirm (**More info → Run anyway**).
+3. Open **Settings** (⚙ or the tray icon) → **Preview install** → review → **Confirm**, then restart Claude Code or run `/hooks`.
+
+Details: [Windows README](source/PulseDeck.Windows/README.md).
+
+### macOS 13+ (Apple Silicon)
+
+```bash
+git clone https://github.com/devganeshg/pulsedeck.git
+cd pulsedeck/source/PulseDeck
+./scripts/build-app.sh "$PWD/dist/PulseDeck.app"
+cp -R dist/PulseDeck.app /Applications/
+```
+
+Launch PulseDeck, open its menu-bar item → **Settings** → **Install hooks** → review the preview → **Confirm**, then restart Claude Code or run `/hooks`. Builds are ad-hoc signed and not notarized; see [docs/RELEASE.md](docs/RELEASE.md) for signed releases.
+
+## How it works
+
+Claude Code runs a hook on events such as `Stop`, `Notification` and `PermissionRequest`. PulseDeck's small helper (`pulsedeck-hook`) reads the event from stdin, records only the session ID, working folder and state in a local file, prints nothing, and always exits successfully, so it can never block Claude Code. The app watches that file and updates the card.
+
+| | macOS | Windows |
+|---|---|---|
+| Session state | `~/Library/Application Support/PulseDeck/` | `%LOCALAPPDATA%\PulseDeck\` |
+| Hook helper | `Contents/Helpers/pulsedeck-hook` | `pulsedeck-hook.exe` (native AOT) |
+| Retention | ended sessions 24 h, inactive sessions 7 days | same |
+
+If session updates stop after a Claude Code update or a profile switch, open Settings: the hook status shows whether PulseDeck's entries are still present, and **Preview install → Confirm** repairs them.
+
+## Build from source
+
+| Platform | Requirements | Build and test |
+|---|---|---|
+| macOS | Apple Silicon, macOS 13+, Swift 5.10 (Xcode or Command Line Tools) | `cd source/PulseDeck && ./scripts/build-app.sh "$PWD/dist/PulseDeck-dev.app"` |
+| Windows | Windows 10/11, .NET 8 SDK, VS C++ build tools (for the native hook) | `cd source\PulseDeck.Windows && ./scripts/publish.ps1` |
+
+The Windows core logic and tests also run on macOS/Linux with `dotnet test source/PulseDeck.Windows/tests/PulseDeck.Core.Tests`.
+
+## Project status
+
+PulseDeck works and is covered by automated tests on both platforms (251 macOS tests plus packaging checks; 82 Windows tests, a published-hook smoke test and an app launch with screenshots in CI). Some desktop behavior, such as global hotkeys, notifications, multi-monitor placement and window navigation, still benefits from more real-world testing. See [docs/PRODUCT-STATUS.md](docs/PRODUCT-STATUS.md).
+
+## Repository layout
 
 | Path | Contents |
 |---|---|
-| `source/PulseDeck/` | macOS app: Swift package, tests, assets, build script, and verification script |
-| `source/PulseDeck.Windows/` | Windows app: .NET 8 + WPF solution, native AOT hook helper, xUnit tests, publish scripts ([README](source/PulseDeck.Windows/README.md)) |
-| `design/` | Approved product/architecture design, implementation plan, and original HTML UI mockup |
-| `docs/ARCHITECTURE.md` | Current module boundaries, data flow, storage, and important invariants |
-| `docs/BUILD-AND-TEST.md` | Reproducible build, test, signing, installation, and hook-recovery instructions |
-| `docs/PRODUCT-STATUS.md` | Implemented behavior, known limitations, and remaining device-validation work |
-| `docs/PORTING-WINDOWS.md` | macOS → Windows API mapping used for the Windows app |
-| `docs/VERIFICATION.md` | Verification evidence for the macOS handoff snapshot |
-| `START-HERE-FOR-AI.md` | Instructions and a reusable prompt for an AI coding assistant |
-| `MANIFEST-SHA256.txt` | SHA-256 checksums for package files |
+| [`source/PulseDeck/`](source/PulseDeck) | macOS app (Swift package, tests, build and verification scripts) |
+| [`source/PulseDeck.Windows/`](source/PulseDeck.Windows) | Windows app (.NET 8 + WPF, native AOT hook helper, xUnit tests) |
+| [`branding/`](branding) | Logo source (SVG) and scripts that generate every app icon |
+| [`docs/`](docs) | Architecture, build and test, product status, release process |
+| [`design/`](design) | Original product design, implementation plan and UI mockup |
+| [`START-HERE-FOR-AI.md`](START-HERE-FOR-AI.md) | Guide for continuing development with an AI coding assistant |
 
-## Windows
+## Contributing
 
-Download `PulseDeck-win-x64.zip` from **Releases**, extract it, and run `PulseDeck.exe`. Then open Settings → **Preview install** → **Confirm** to connect Claude Code. Full instructions: [source/PulseDeck.Windows/README.md](source/PulseDeck.Windows/README.md).
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
-## macOS
+## Privacy
 
-Requirements:
+PulseDeck has no network component and collects no telemetry. See [PRIVACY.md](PRIVACY.md) for what is stored locally and what never is.
 
-- Apple Silicon Mac;
-- macOS 13 or later;
-- Claude Code if session monitoring is desired.
+## License
 
-1. Build the app with `./scripts/build-app.sh "$PWD/dist/PulseDeck-next.app"`.
-2. Copy the verified bundle to `/Applications/PulseDeck.app` and launch it.
-3. Use the menu-bar item to open settings and diagnostics.
-4. Enable notifications if desired and approve the macOS permission prompt.
-5. To monitor Claude Code, choose **Install hooks**, inspect the preview, and explicitly choose **Confirm**.
-6. Open `/hooks` in Claude Code or restart the Claude session after changing hook configuration.
-
-The app is locally **ad-hoc signed and not notarized**. Rebuilding locally with the included script is the recommended development path. The signed release process is documented in [docs/RELEASE.md](docs/RELEASE.md).
-
-The macOS `.app` does **not** run on Windows; use the separate Windows app in `source/PulseDeck.Windows/`.
-
-## Continue development
-
-```bash
-cd source/PulseDeck
-./scripts/build-app.sh "$PWD/dist/PulseDeck-next.app"
-```
-
-The destination must be an absolute, nonexistent `.app` path without symlinked parent components. The script performs a clean build, runs the complete custom test suite, creates and ad-hoc signs the app, verifies the bundle, and runs packaging tests. It deliberately refuses to overwrite an existing app.
-
-For an AI-assisted modification, give the assistant `START-HERE-FOR-AI.md`, the relevant files under `source/PulseDeck/`, and the requested behavior change. The current source and tests take precedence over older design or transcript statements.
-
-## Privacy and scope
-
-PulseDeck itself has no network synchronization component. This handoff intentionally excludes the developer's live `~/.claude/settings.json`, live PulseDeck runtime store, logs, caches, and installed applications.
-
-Private raw development-session transcripts are intentionally excluded from this open-source handoff.
+[MIT](LICENSE). PulseDeck is an independent project and is not affiliated with Anthropic.

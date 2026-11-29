@@ -51,7 +51,7 @@ A native Windows 10/11 app lives in `source/PulseDeck.Windows/` (.NET 8 + WPF). 
 
 Implemented on Windows: floating overlay, compact capsule, click-through with Ctrl+Shift+M, tray icon, CPU and memory, Claude waiting list with resume-command copy, optional tray notifications, preview → confirm hook installer, optional start at sign-in.
 
-Not yet on Windows: GPU usage, CPU temperature/frequency, exact VS Code or terminal window focus, and a shortcut editor. The Windows build is not code-signed, so SmartScreen may warn on first launch. Desktop behavior (overlay, hotkey, tray, notifications, DPI/multi-monitor, a live hook install) still needs manual checking on a real Windows PC; CI covers unit tests, Release builds, and a published-hook smoke test.
+Not yet on Windows: GPU usage, CPU temperature/frequency, exact VS Code or terminal window focus, and a shortcut editor. The Windows build is not code-signed, so SmartScreen may warn on first launch. CI launches the published app with demo data, verifies the overlay and Settings render, and captures screenshots; global hotkey, tray, notifications, DPI/multi-monitor behavior and a live hook install still need manual checking on a real Windows PC.
 
 ## Recommended next priorities
 
