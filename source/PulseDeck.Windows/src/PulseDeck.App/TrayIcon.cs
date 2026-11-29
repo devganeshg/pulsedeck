@@ -32,15 +32,28 @@ internal sealed class TrayIcon : IDisposable
             new Forms.ToolStripMenuItem("Quit PulseDeck", null, (_, _) => Quit?.Invoke()),
         ]);
 
-        using var stream = Application.GetResourceStream(new Uri("pack://application:,,,/PulseDeck.ico"))?.Stream;
         _icon = new Forms.NotifyIcon
         {
-            Icon = stream is null ? SystemIcons.Application : new Icon(stream),
+            Icon = LoadIcon(),
             Text = "PulseDeck",
             ContextMenuStrip = menu,
             Visible = true,
         };
         _icon.MouseClick += (_, e) => { if (e.Button == Forms.MouseButtons.Left) ToggleVisibility?.Invoke(); };
+    }
+
+    /// <summary>
+    /// Uses the icon embedded in PulseDeck.exe (decoded by Windows itself), falling back to the generic
+    /// application icon, so a resource decoding problem can never stop the app from starting.
+    /// </summary>
+    private static Icon LoadIcon()
+    {
+        try
+        {
+            if (Environment.ProcessPath is { } path && Icon.ExtractAssociatedIcon(path) is { } icon) return icon;
+        }
+        catch (Exception e) when (e is ArgumentException or IOException or System.ComponentModel.Win32Exception) { }
+        return SystemIcons.Application;
     }
 
     public void Update(bool visible, bool clickThrough, bool compact, int waiting)

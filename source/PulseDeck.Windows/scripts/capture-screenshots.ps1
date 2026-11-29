@@ -94,6 +94,20 @@ function Start-PulseDeck([hashtable]$preferences) {
     return $process
 }
 
+function Write-Diagnostics {
+    $crash = Join-Path $state 'crash.log'
+    if (Test-Path $crash) { "::group::crash.log"; Get-Content $crash; "::endgroup::" }
+    "::group::PulseDeck processes and windows"
+    Get-Process PulseDeck, WerFault -ErrorAction SilentlyContinue | Format-Table Id, ProcessName, MainWindowTitle, Responding
+    $root = [Windows.Automation.AutomationElement]::RootElement
+    $root.FindAll('Children', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name } | Where-Object { $_ }
+    Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-10) } -ErrorAction SilentlyContinue |
+        Where-Object { $_.ProviderName -in '.NET Runtime', 'Application Error' } | Select-Object -First 3 | ForEach-Object { $_.Message }
+    "::endgroup::"
+    $screen = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+    Save-Region $screen.Left $screen.Top $screen.Width $screen.Height 'windows-failure-desktop.png'
+}
+
 try {
     $placement = @{ windowLeft = 120; windowTop = 90 }
 
@@ -109,6 +123,10 @@ try {
     $p = Start-PulseDeck ($placement + @{ compact = $true })
     Save-Window 'PulseDeck' 'windows-capsule.png' 36
     Stop-Process -Id $p.Id
+}
+catch {
+    Write-Diagnostics
+    throw
 }
 finally {
     Stop-Process -Id $backdrop.Id -ErrorAction SilentlyContinue
