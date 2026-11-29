@@ -73,7 +73,7 @@ Because builds are ad-hoc signed rather than notarized, macOS may treat transfer
 5. Enable notifications if desired and approve the macOS permission prompt.
 6. Open `/hooks` in Claude Code or restart the Claude session so the current configuration is loaded.
 
-If notifications/session updates stop after a Claude Code upgrade or a cc-switch profile change, inspect the current settings and PulseDeck hook status before changing anything. If PulseDeck-owned entries were removed, repeat the preview/confirm installation. Do not replace the entire Claude settings file with a sample from this archive.
+If notifications/session updates stop after a Claude Code upgrade or a cc-switch profile change, inspect the current settings and PulseDeck hook status before changing anything. If PulseDeck-owned entries were removed, repeat the preview/confirm installation. Never replace the entire Claude settings file with a copy from elsewhere.
 
 ## Real-desktop acceptance checklist
 

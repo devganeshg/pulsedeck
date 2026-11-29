@@ -2,7 +2,7 @@
 
 ## Current snapshot
 
-The handoff source includes the latest **Clear all** waiting-record feature in addition to the previously implemented monitoring, hooks, notification, navigation, overlay, settings, and packaging work.
+PulseDeck 1.0.1 includes system monitoring, Claude Code hooks, the waiting list with snapshot-safe **Clear all**, notifications, navigation, the overlay and compact capsule, a custom overlay picture, settings, and packaging on macOS, plus a native Windows app.
 
 The application is functionally implemented and covered by a custom automated test suite, but it is a personal/local utility rather than a fully calibrated, notarized, broadly validated product. Automated success is not evidence that every desktop interaction or private hardware sensor works on every Mac.
 
@@ -31,7 +31,7 @@ CPU/GPU frequency and temperature depend on private or hardware-specific channel
 
 The overlay appearance, capsule toggle, dragging, global hotkey, click-through behavior, settings, notifications, host navigation, and the Clear all button require real-desktop acceptance after each relevant change. A headless build cannot prove focus behavior, actual notification delivery, or exact VS Code conversation restoration.
 
-The Clear all storage/coordinator/UI wiring is covered by automated tests. Its final visual appearance and click experience still need desktop confirmation on the recipient's machine.
+The Clear all storage/coordinator/UI wiring is covered by automated tests. Its final visual appearance and click experience still need desktop confirmation on a real Mac.
 
 ### Hook configuration can be overwritten
 
@@ -55,7 +55,7 @@ Not yet on Windows: GPU usage, CPU temperature/frequency, exact VS Code or termi
 
 ## Recommended next priorities
 
-1. Run the included app on the recipient's Apple Silicon Mac and complete the desktop checklist in `BUILD-AND-TEST.md`.
+1. Run the app on real Apple Silicon Macs and complete the desktop checklist in `BUILD-AND-TEST.md`, including choosing and resetting a custom overlay picture.
 2. Verify Clear all with multiple waiting sessions, including a session that waits again after clearing.
 3. Reinstall and verify hooks after any Claude Code/cc-switch configuration change.
 4. Calibrate sensor channel selection against known-good readings on each target Mac model.

@@ -106,8 +106,6 @@ PulseDeck works and is covered by automated tests on both platforms (256 macOS t
 | [`source/PulseDeck.Windows/`](source/PulseDeck.Windows) | Windows app (.NET 8 + WPF, native AOT hook helper, xUnit tests) |
 | [`branding/`](branding) | Logo source (SVG) and scripts that generate every app icon |
 | [`docs/`](docs) | Architecture, build and test, product status, release process |
-| [`design/`](design) | Original product design, implementation plan and UI mockup |
-| [`START-HERE-FOR-AI.md`](START-HERE-FOR-AI.md) | Guide for continuing development with an AI coding assistant |
 
 ## Contributing
 
