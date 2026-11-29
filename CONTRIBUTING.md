@@ -9,7 +9,7 @@ Thanks for helping improve PulseDeck. Please read the [Code of Conduct](CODE_OF_
 | macOS | Apple Silicon, macOS 13+, Swift 5.10 (Xcode or Command Line Tools) | [`source/PulseDeck/`](source/PulseDeck) |
 | Windows | Windows 10/11, .NET 8 SDK, VS C++ build tools (native hook) | [`source/PulseDeck.Windows/`](source/PulseDeck.Windows) |
 
-Useful background: [Architecture](docs/ARCHITECTURE.md), [Build and test](docs/BUILD-AND-TEST.md), [Product status](docs/PRODUCT-STATUS.md), [Windows README](source/PulseDeck.Windows/README.md).
+Windows specifics (files, hooks, project layout) are in the [Windows README](source/PulseDeck.Windows/README.md).
 
 ## Engineering rules
 

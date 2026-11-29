@@ -49,7 +49,7 @@ function Record($id, $project, $status, $minutes, $hostName) {
     (Record '9d02b6f3-cli' 'cli-tools' 'Running' 1 $null)
 ) } | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $state 'sessions.json')
 
-# A gradient "desktop" behind the translucent overlay, like the original UI mockup.
+# A gradient "desktop" behind the translucent overlay.
 $backdrop = Start-Process pwsh -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile', '-Command', @'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $f = New-Object Windows.Forms.Form

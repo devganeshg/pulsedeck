@@ -18,9 +18,9 @@
 </p>
 
 <p align="center">
-  <img alt="PulseDeck on Windows" src="docs/screenshots/windows-card.png" width="380">
+  <img alt="PulseDeck on Windows" src=".github/screenshots/windows-card.png" width="380">
   &nbsp;
-  <img alt="PulseDeck on macOS" src="docs/screenshots/macos-card.png" width="300">
+  <img alt="PulseDeck on macOS" src=".github/screenshots/macos-card.png" width="300">
 </p>
 <p align="center"><em>Left: Windows 11. Right: macOS. Demo sessions; captured automatically in CI.</em></p>
 
@@ -41,10 +41,10 @@ When several Claude Code sessions run in parallel, it's easy to miss the one tha
 
 | Windows | macOS |
 |---|---|
-| <img alt="Windows compact capsule" src="docs/screenshots/windows-capsule.png" width="240"> | <img alt="macOS compact capsule" src="docs/screenshots/macos-capsule.png" width="300"> |
+| <img alt="Windows compact capsule" src=".github/screenshots/windows-capsule.png" width="240"> | <img alt="macOS compact capsule" src=".github/screenshots/macos-capsule.png" width="300"> |
 
 <p align="center">
-  <img alt="Settings with the hook install preview on Windows" src="docs/screenshots/windows-settings.png" width="620"><br>
+  <img alt="Settings with the hook install preview on Windows" src=".github/screenshots/windows-settings.png" width="620"><br>
   <em>Settings: review exactly what will change in your Claude settings before confirming.</em>
 </p>
 
@@ -71,7 +71,7 @@ cd pulsedeck/source/PulseDeck
 cp -R dist/PulseDeck.app /Applications/
 ```
 
-Launch PulseDeck, open its menu-bar item → **Settings** → **Install hooks** → review the preview → **Confirm**, then restart Claude Code or run `/hooks`. See [docs/RELEASE.md](docs/RELEASE.md) for signed releases.
+Launch PulseDeck, open its menu-bar item → **Settings** → **Install hooks** → review the preview → **Confirm**, then restart Claude Code or run `/hooks`.
 
 ## How it works
 
@@ -96,7 +96,13 @@ The Windows core logic and tests also run on macOS/Linux with `dotnet test sourc
 
 ## Project status
 
-PulseDeck works and is covered by automated tests on both platforms (256 macOS tests plus packaging checks; 86 Windows tests, a published-hook smoke test and an app launch with screenshots in CI). Some desktop behavior, such as global hotkeys, notifications, multi-monitor placement and window navigation, still benefits from more real-world testing. See [docs/PRODUCT-STATUS.md](docs/PRODUCT-STATUS.md).
+PulseDeck works and is covered by automated tests on both platforms: 257 macOS tests plus packaging checks, and 86 Windows tests plus a published-hook smoke test and an app launch with screenshots in CI.
+
+Known limitations:
+
+- Builds are not signed with a paid certificate yet: macOS needs right-click → **Open** the first time, and Windows SmartScreen may ask you to confirm.
+- GPU, frequency and temperature readings depend on what the hardware exposes; unavailable values show "—". Windows currently shows CPU and memory only.
+- Global hotkeys, notifications, multi-monitor placement and returning to the exact VS Code window still benefit from more real-world testing. Please [open an issue](https://github.com/devganeshg/pulsedeck/issues) if something misbehaves.
 
 ## Repository layout
 
@@ -105,7 +111,6 @@ PulseDeck works and is covered by automated tests on both platforms (256 macOS t
 | [`source/PulseDeck/`](source/PulseDeck) | macOS app (Swift package, tests, build and verification scripts) |
 | [`source/PulseDeck.Windows/`](source/PulseDeck.Windows) | Windows app (.NET 8 + WPF, native AOT hook helper, xUnit tests) |
 | [`branding/`](branding) | Logo source (SVG) and scripts that generate every app icon |
-| [`docs/`](docs) | Architecture, build and test, product status, release process |
 
 ## Contributing
 
