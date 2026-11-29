@@ -18,6 +18,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="PulseDeck.ico" />
+    <Resource Include="PulseDeckLogo.png" />
   </ItemGroup>
   <ItemGroup>
     <!-- Avoid WPF/WinForms name clashes (Application, MessageBox, Clipboard); WinForms is aliased where used. -->

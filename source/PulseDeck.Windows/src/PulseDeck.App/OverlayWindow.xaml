@@ -11,9 +11,11 @@
             <!-- Header: drag to move, double-click to toggle compact. -->
             <Grid x:Name="Header" Background="Transparent" MouseLeftButtonDown="Header_MouseLeftButtonDown"
                   Visibility="{Binding IsExpanded, Converter={StaticResource Visible}}" Width="296">
-                <TextBlock VerticalAlignment="Center" FontWeight="SemiBold">
-                    <Run Text="●" Foreground="#34C759" /> <Run Text="PulseDeck" />
-                </TextBlock>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/PulseDeckLogo.png" Width="18" Height="18" Margin="0,0,7,0"
+                           RenderOptions.BitmapScalingMode="HighQuality" />
+                    <TextBlock Text="PulseDeck" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Style="{StaticResource IconButton}" Content="◐" ToolTip="Compact" Click="Compact_Click" />
                     <Button Style="{StaticResource IconButton}" Content="⚙" ToolTip="Settings" Click="Settings_Click" />

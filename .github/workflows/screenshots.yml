@@ -1,0 +1,52 @@
+name: Screenshots
+
+# Launches both apps on GitHub-hosted machines with demo data and captures the UI.
+# Also serves as a real launch test of the Windows WPF app.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - branding/**
+      - .github/workflows/screenshots.yml
+      - source/PulseDeck/scripts/capture-screenshots.sh
+      - source/PulseDeck.Windows/scripts/capture-screenshots.ps1
+      - source/PulseDeck.Windows/src/PulseDeck.App/**
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: source/PulseDeck.Windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish
+        run: ./scripts/publish.ps1 -Output "$env:RUNNER_TEMP/PulseDeck-win-x64"
+      - name: Launch and capture
+        run: ./scripts/capture-screenshots.ps1 -PublishDirectory "$env:RUNNER_TEMP/PulseDeck-win-x64" -OutputDirectory "$env:GITHUB_WORKSPACE/screenshots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-windows
+          path: screenshots/
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        working-directory: source/PulseDeck
+        run: ./scripts/build-app.sh "$PWD/dist/PulseDeck-shots.app"
+      - name: Launch and capture
+        working-directory: source/PulseDeck
+        run: ./scripts/capture-screenshots.sh "$PWD/dist/PulseDeck-shots.app" "$GITHUB_WORKSPACE/screenshots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-macos
+          path: screenshots/
