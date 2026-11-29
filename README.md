@@ -18,10 +18,11 @@
 </p>
 
 <p align="center">
-  <img alt="PulseDeck on Windows" src="docs/screenshots/windows-card.png" width="400">
+  <img alt="PulseDeck on Windows" src="docs/screenshots/windows-card.png" width="380">
   &nbsp;
-  <img alt="PulseDeck on macOS" src="docs/screenshots/macos-card.png" width="320">
+  <img alt="PulseDeck on macOS" src="docs/screenshots/macos-card.png" width="300">
 </p>
+<p align="center"><em>Left: Windows 11. Right: macOS. Demo sessions; captured automatically in CI.</em></p>
 
 ## Why PulseDeck
 
@@ -35,10 +36,11 @@ When several Claude Code sessions run in parallel, it's easy to miss the one tha
 
 ## Screenshots
 
+**Compact capsule:** CPU, memory and the waiting count in one line.
+
 | Windows | macOS |
 |---|---|
-| <img alt="Windows overlay card" src="docs/screenshots/windows-card.png" width="380"> | <img alt="macOS overlay card" src="docs/screenshots/macos-card.png" width="320"> |
-| <img alt="Windows compact capsule" src="docs/screenshots/windows-capsule.png" width="380"> | <img alt="macOS compact capsule" src="docs/screenshots/macos-capsule.png" width="300"> |
+| <img alt="Windows compact capsule" src="docs/screenshots/windows-capsule.png" width="240"> | <img alt="macOS compact capsule" src="docs/screenshots/macos-capsule.png" width="300"> |
 
 <p align="center">
   <img alt="Settings with the hook install preview on Windows" src="docs/screenshots/windows-settings.png" width="620"><br>
