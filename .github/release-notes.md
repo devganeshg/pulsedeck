@@ -1,5 +1,12 @@
 PulseDeck floats your Claude Code sessions and system load on your desktop: see which sessions are waiting for a permission or a reply, right next to live CPU and memory.
 
+## New in 1.0.4
+
+- macOS compact capsule: selectable full-body Cat, Dog and Rabbit companions, with visual previews and a None option in Settings.
+- Companions roam behind the capsule content, pause, blink and rest after 90 seconds of inactivity. Reduce Motion disables movement; the pet layer never intercepts clicks.
+- Tighter capsule alignment with fixed metric controls and no reserved pet slot.
+- Windows receives the version update only; companion features are macOS-only.
+
 ## Downloads
 
 | Platform | File | Notes |

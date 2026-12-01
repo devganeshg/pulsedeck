@@ -31,7 +31,7 @@ When several Claude Code sessions run in parallel, it's easy to miss the one tha
 - **Waiting sessions at a glance:** permission requests in red, finished turns in yellow, with project, host and how long each has waited.
 - **Live system pulse:** CPU and memory with green / yellow / red thresholds (macOS also shows GPU, frequency and temperature when the hardware exposes them; unavailable sensors show "—", never a guessed value).
 - **Stays out of your way:** compact capsule mode, adjustable opacity, and a click-through mode (**⌘⇧M** on macOS, **Ctrl+Shift+M** on Windows) that lets clicks pass to the window below.
-- **Make it yours:** choose your own picture for the overlay header in Settings, or keep the PulseDeck logo.
+- **Make it yours:** choose your own picture for the overlay header, or keep the PulseDeck logo. On macOS, choose a compact-capsule companion in Settings; it rests after 90 seconds of inactivity and respects Reduce Motion.
 - **Safe Claude Code integration:** hooks are installed only after you review a preview and confirm. Only PulseDeck's own entries are added or removed; your other settings and hooks stay untouched.
 - **Private by design:** everything stays on your machine. No network service, no telemetry, and prompts or tool output are never stored.
 

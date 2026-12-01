@@ -3,7 +3,7 @@ import PulseDeckCore
 
 func testProductIdentityPulseDeck() throws {
     try expect(ProductIdentity.appName == "PulseDeck", "PulseDeck is the user-facing product name")
-    try expect(ProductIdentity.version == "1.0.3", "current release version")
+    try expect(ProductIdentity.version == "1.0.4", "current release version")
     try expect(ProductIdentity.bundleIdentifier == "local.pulsedeck.app", "PulseDeck has a distinct local bundle identity")
     try expect(ProductIdentity.helperName == "pulsedeck-hook", "PulseDeck helper has matching product branding")
 }
@@ -13,6 +13,7 @@ func testPreferencesApprovedDefaults() throws {
     try expect(preferences.interactiveOpacity == 0.90 && preferences.clickThroughOpacity == 0.35, "Approved opacity defaults")
     try expect(preferences.refreshInterval == 2 && Preferences.refreshIntervals == [1, 2, 5], "Only approved refresh intervals")
     try expect(!preferences.compact && !preferences.clickThrough && !preferences.notificationsEnabled, "All opt-in modes start disabled")
+    try expect(preferences.companionPet == .cat, "Older settings retain the default companion")
     try expect(preferences.shortcut.keyCode == 46, "Default shortcut is M")
     try expect(preferences.shortcut.command && preferences.shortcut.shift, "Default shortcut is Command-Shift")
     try expect(!preferences.shortcut.option && !preferences.shortcut.control, "No unapproved shortcut modifiers")
@@ -78,6 +79,14 @@ func testPreferencesCodableRoundTrip() throws {
     let encoded = try JSONEncoder().encode(original)
     let decoded = try JSONDecoder().decode(Preferences.self, from: encoded)
     try expect(decoded == original, "All approved settings round-trip")
+    for pet in CompanionPet.allCases {
+        let value = Preferences(companionPet: pet)
+        let saved = try JSONEncoder().encode(value)
+        let restored = try JSONDecoder().decode(Preferences.self, from: saved)
+        try expect(restored == value, "Each companion choice round-trips")
+    }
+    let unknown = try JSONDecoder().decode(Preferences.self, from: Data(#"{"companionPet":"unknown"}"#.utf8))
+    try expect(unknown.companionPet == .cat, "Unknown companion choices fall back safely")
 }
 
 func testShortcutValidation() throws {

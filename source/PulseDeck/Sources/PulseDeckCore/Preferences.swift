@@ -43,6 +43,19 @@ public struct Shortcut: Codable, Equatable, Sendable {
     }
 }
 
+public enum CompanionPet: String, Codable, CaseIterable, Sendable {
+    case cat, dog, rabbit, hidden
+
+    public var label: String {
+        switch self {
+        case .cat: return "Cat"
+        case .dog: return "Dog"
+        case .rabbit: return "Rabbit"
+        case .hidden: return "None"
+        }
+    }
+}
+
 public struct Preferences: Codable, Equatable, Sendable {
     public static let refreshIntervals: [Double] = [1, 2, 5]
 
@@ -59,8 +72,9 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var clickThrough: Bool
     public var notificationsEnabled: Bool
     public var shortcut: Shortcut
+    public var companionPet: CompanionPet
 
-    public init(interactiveOpacity: Double = 0.90, clickThroughOpacity: Double = 0.35, refreshInterval: Double = 2, compact: Bool = false, clickThrough: Bool = false, notificationsEnabled: Bool = false, shortcut: Shortcut = Shortcut()) {
+    public init(interactiveOpacity: Double = 0.90, clickThroughOpacity: Double = 0.35, refreshInterval: Double = 2, compact: Bool = false, clickThrough: Bool = false, notificationsEnabled: Bool = false, shortcut: Shortcut = Shortcut(), companionPet: CompanionPet = .cat) {
         self.interactiveOpacity = Self.opacity(interactiveOpacity, fallback: 0.90)
         self.clickThroughOpacity = Self.opacity(clickThroughOpacity, fallback: 0.35)
         self.refreshInterval = Self.interval(refreshInterval)
@@ -68,11 +82,12 @@ public struct Preferences: Codable, Equatable, Sendable {
         self.clickThrough = clickThrough
         self.notificationsEnabled = notificationsEnabled
         self.shortcut = shortcut
+        self.companionPet = companionPet
     }
 
     private enum CodingKeys: String, CodingKey {
         case interactiveOpacity, clickThroughOpacity, refreshInterval
-        case compact, clickThrough, notificationsEnabled, shortcut
+        case compact, clickThrough, notificationsEnabled, shortcut, companionPet
     }
 
     public init(from decoder: Decoder) throws {
@@ -84,7 +99,8 @@ public struct Preferences: Codable, Equatable, Sendable {
             compact: (try? values.decode(Bool.self, forKey: .compact)) ?? false,
             clickThrough: (try? values.decode(Bool.self, forKey: .clickThrough)) ?? false,
             notificationsEnabled: (try? values.decode(Bool.self, forKey: .notificationsEnabled)) ?? false,
-            shortcut: (try? values.decode(Shortcut.self, forKey: .shortcut)) ?? Shortcut()
+            shortcut: (try? values.decode(Shortcut.self, forKey: .shortcut)) ?? Shortcut(),
+            companionPet: (try? values.decode(CompanionPet.self, forKey: .companionPet)) ?? .cat
         )
     }
 
