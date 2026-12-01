@@ -1,10 +1,12 @@
 PulseDeck floats your Claude Code sessions and system load on your desktop: see which sessions are waiting for a permission or a reply, right next to live CPU and memory.
 
-## New in 1.0.4
+## New in 1.0.5
 
-- macOS compact capsule: selectable full-body Cat, Dog and Rabbit companions, with visual previews and a None option in Settings.
-- Companions roam behind the capsule content, pause, blink and rest after 90 seconds of inactivity. Reduce Motion disables movement; the pet layer never intercepts clicks.
-- Tighter capsule alignment with fixed metric controls and no reserved pet slot.
+- A dedicated macOS **Companions** tab with ten choices: Robot, Penguin, Jelly, Cat, Dog, Rabbit, Fox, Panda, Bear and Squirrel, plus None. Browse Animals, Robots and Fantasy categories with hover previews.
+- Companions now walk above or beside the capsule instead of behind its readings. Choose Small, Medium or Large, turn animation off, or hide the companion.
+- Sitting, grooming, looking around, stretching after waking, and a short click-to-greet interaction. Idle companions rest after 90 seconds; Reduce Motion suppresses movement.
+- Distinct original Robot, Penguin and Jelly artwork with cached image frames. No downloaded character assets or network access.
+- Updated screenshots show the current capsule and Companions gallery. Existing preferences remain compatible.
 - Windows receives the version update only; companion features are macOS-only.
 
 ## Downloads
@@ -36,6 +38,8 @@ gh attestation verify PulseDeck-macos-arm64.zip --repo devganeshg/pulsedeck
 3. Restart Claude Code or run `/hooks`.
 
 Optional: choose your own **Overlay picture** in Settings, enable notifications, and toggle click-through with **Ctrl+Shift+M** (Windows) or **⌘⇧M** (macOS).
+
+On macOS, enable **Settings → Compact capsule**, then open the **Companions** tab to choose a character, placement, size and animation setting. Click the character to greet it when click-through is off. Quit any older running PulseDeck copy before opening the updated app.
 
 ## Highlights
 

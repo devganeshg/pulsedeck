@@ -44,14 +44,46 @@ public struct Shortcut: Codable, Equatable, Sendable {
 }
 
 public enum CompanionPet: String, Codable, CaseIterable, Sendable {
-    case cat, dog, rabbit, hidden
+    case cat, dog, rabbit, fox, panda, bear, squirrel, robot, penguin, jelly, hidden
 
     public var label: String {
         switch self {
         case .cat: return "Cat"
         case .dog: return "Dog"
         case .rabbit: return "Rabbit"
+        case .fox: return "Fox"
+        case .panda: return "Panda"
+        case .bear: return "Bear"
+        case .squirrel: return "Squirrel"
+        case .robot: return "Robot"
+        case .penguin: return "Penguin"
+        case .jelly: return "Jelly"
         case .hidden: return "None"
+        }
+    }
+}
+
+public enum CompanionPlacement: String, Codable, CaseIterable, Sendable {
+    case above, beside, hidden
+
+    public var label: String {
+        switch self {
+        case .above: return "Above capsule"
+        case .beside: return "Beside capsule"
+        case .hidden: return "Hidden"
+        }
+    }
+}
+
+public enum CompanionSize: String, Codable, CaseIterable, Sendable {
+    case small, medium, large
+
+    public var label: String { rawValue.capitalized }
+    public var width: Double {
+        switch self {
+        case .small: return 32
+        case .medium: return 40
+        case .large: return 48
         }
     }
 }
@@ -73,8 +105,11 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var notificationsEnabled: Bool
     public var shortcut: Shortcut
     public var companionPet: CompanionPet
+    public var companionPlacement: CompanionPlacement
+    public var companionSize: CompanionSize
+    public var companionAnimations: Bool
 
-    public init(interactiveOpacity: Double = 0.90, clickThroughOpacity: Double = 0.35, refreshInterval: Double = 2, compact: Bool = false, clickThrough: Bool = false, notificationsEnabled: Bool = false, shortcut: Shortcut = Shortcut(), companionPet: CompanionPet = .cat) {
+    public init(interactiveOpacity: Double = 0.90, clickThroughOpacity: Double = 0.35, refreshInterval: Double = 2, compact: Bool = false, clickThrough: Bool = false, notificationsEnabled: Bool = false, shortcut: Shortcut = Shortcut(), companionPet: CompanionPet = .cat, companionPlacement: CompanionPlacement = .above, companionSize: CompanionSize = .small, companionAnimations: Bool = true) {
         self.interactiveOpacity = Self.opacity(interactiveOpacity, fallback: 0.90)
         self.clickThroughOpacity = Self.opacity(clickThroughOpacity, fallback: 0.35)
         self.refreshInterval = Self.interval(refreshInterval)
@@ -83,11 +118,15 @@ public struct Preferences: Codable, Equatable, Sendable {
         self.notificationsEnabled = notificationsEnabled
         self.shortcut = shortcut
         self.companionPet = companionPet
+        self.companionPlacement = companionPlacement
+        self.companionSize = companionSize
+        self.companionAnimations = companionAnimations
     }
 
     private enum CodingKeys: String, CodingKey {
         case interactiveOpacity, clickThroughOpacity, refreshInterval
-        case compact, clickThrough, notificationsEnabled, shortcut, companionPet
+        case compact, clickThrough, notificationsEnabled, shortcut, companionPet, companionPlacement
+        case companionSize, companionAnimations
     }
 
     public init(from decoder: Decoder) throws {
@@ -100,7 +139,10 @@ public struct Preferences: Codable, Equatable, Sendable {
             clickThrough: (try? values.decode(Bool.self, forKey: .clickThrough)) ?? false,
             notificationsEnabled: (try? values.decode(Bool.self, forKey: .notificationsEnabled)) ?? false,
             shortcut: (try? values.decode(Shortcut.self, forKey: .shortcut)) ?? Shortcut(),
-            companionPet: (try? values.decode(CompanionPet.self, forKey: .companionPet)) ?? .cat
+            companionPet: (try? values.decode(CompanionPet.self, forKey: .companionPet)) ?? .cat,
+            companionPlacement: (try? values.decode(CompanionPlacement.self, forKey: .companionPlacement)) ?? .above,
+            companionSize: (try? values.decode(CompanionSize.self, forKey: .companionSize)) ?? .small,
+            companionAnimations: (try? values.decode(Bool.self, forKey: .companionAnimations)) ?? true
         )
     }
 

@@ -9,6 +9,8 @@ struct PreferencesRootView: View {
         TabView(selection: $model.preferencesTab) {
             SettingsView(model: model, loginItem: model.loginItem)
                 .tabItem { Text("Settings") }.tag(AppModel.PreferencesTab.settings)
+            CompanionsView(model: model)
+                .tabItem { Text("Companions") }.tag(AppModel.PreferencesTab.companions)
             DiagnosticsView(model: model)
                 .tabItem { Text("Diagnostics") }.tag(AppModel.PreferencesTab.diagnostics)
         }.padding(16).frame(width: 580, height: 610)
@@ -31,27 +33,7 @@ struct SettingsView: View {
                 Toggle("Click-through", isOn: binding(\.clickThrough))
             }
             Section("Companion") {
-                HStack(spacing: 8) {
-                    ForEach(CompanionPet.allCases, id: \.self) { pet in
-                        let selected = model.preferences.companionPet == pet
-                        Button { model.updatePreference(\.companionPet, pet) } label: {
-                            VStack(spacing: 4) {
-                                if pet == .hidden {
-                                    Image(systemName: "eye.slash").font(.system(size: 17)).frame(width: 40, height: 30)
-                                } else {
-                                    CompanionArtwork(pet: pet).frame(width: 40, height: 30)
-                                }
-                                Text(pet.label).font(.caption)
-                            }
-                            .frame(width: 68, height: 58)
-                            .background(selected ? Color.accentColor.opacity(0.16) : Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 6))
-                            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(selected ? Color.accentColor : Color.primary.opacity(0.12), lineWidth: selected ? 1.5 : 0.5))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("\(pet.label) companion\(selected ? ", selected" : "")")
-                        .help("Select \(pet.label.lowercased()) companion")
-                    }
-                }
+                Button("Choose companion...") { model.preferencesTab = .companions }
             }
             OverlayPictureSection()
             Section("Toggle click-through shortcut") {

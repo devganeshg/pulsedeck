@@ -1,6 +1,8 @@
 import Darwin
 
 let tests: [(name: String, run: () throws -> Void)] = [
+    ("Companion.petCatalog", testCompanionPetCatalog),
+    ("Companion.animationBehaviorsAndAccessibility", testCompanionAnimationBehaviorsAndAccessibility),
     ("HookInstaller.applicationsSourceScopeWithRealMetadata", testHookInstallerApplicationsSourceScopeWithRealMetadata),
     ("HookInstaller.applicationsSourceScopeMatrix", testHookInstallerApplicationsSourceScopeMatrix),
     ("HookInstaller.signingIdentityRequiresMatchingTeamsOrBothAdHoc", testHookInstallerSigningIdentityRequiresMatchingTeamsOrBothAdHoc),

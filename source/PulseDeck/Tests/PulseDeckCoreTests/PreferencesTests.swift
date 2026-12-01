@@ -3,7 +3,7 @@ import PulseDeckCore
 
 func testProductIdentityPulseDeck() throws {
     try expect(ProductIdentity.appName == "PulseDeck", "PulseDeck is the user-facing product name")
-    try expect(ProductIdentity.version == "1.0.4", "current release version")
+    try expect(ProductIdentity.version == "1.0.5", "current release version")
     try expect(ProductIdentity.bundleIdentifier == "local.pulsedeck.app", "PulseDeck has a distinct local bundle identity")
     try expect(ProductIdentity.helperName == "pulsedeck-hook", "PulseDeck helper has matching product branding")
 }
@@ -73,6 +73,19 @@ func testPreferencesSanitizeDecodedValues() throws {
     try expect(nonfinite.interactiveOpacity == 0.90 && nonfinite.clickThroughOpacity == 0.35, "Decoded nonfinite opacity uses defaults")
 }
 
+func testCompanionPetCatalog() throws {
+    let expected = Set(["cat", "dog", "rabbit", "fox", "panda", "bear", "squirrel", "robot", "penguin", "jelly", "hidden"])
+    try expect(Set(CompanionPet.allCases.map(\.rawValue)) == expected, "All ten companions and the None option are selectable")
+    try expect(Set(CompanionPet.allCases.map(\.label)).count == expected.count, "Each pet has a distinct display name")
+    for pet in CompanionPet.allCases {
+        let value = Preferences(companionPet: pet, companionSize: .large, companionAnimations: false)
+        let encoded = try JSONEncoder().encode(value)
+        let restored = try JSONDecoder().decode(Preferences.self, from: encoded)
+        try expect(restored.companionPet == pet, "Every pet survives saving and loading")
+        try expect(restored.companionSize == .large && !restored.companionAnimations, "Companion appearance controls survive saving and loading")
+    }
+}
+
 func testPreferencesCodableRoundTrip() throws {
     let shortcut = Shortcut(keyCode: 12, command: false, shift: true, option: true, control: true)
     let original = Preferences(interactiveOpacity: 0.7, clickThroughOpacity: 0.2, refreshInterval: 5, compact: true, clickThrough: true, notificationsEnabled: true, shortcut: shortcut)
@@ -87,6 +100,15 @@ func testPreferencesCodableRoundTrip() throws {
     }
     let unknown = try JSONDecoder().decode(Preferences.self, from: Data(#"{"companionPet":"unknown"}"#.utf8))
     try expect(unknown.companionPet == .cat, "Unknown companion choices fall back safely")
+    try expect(unknown.companionPlacement == .above, "Older settings place the pet above the capsule")
+    for placement in CompanionPlacement.allCases {
+        let value = Preferences(companionPlacement: placement)
+        let saved = try JSONEncoder().encode(value)
+        let restored = try JSONDecoder().decode(Preferences.self, from: saved)
+        try expect(restored == value, "Each companion placement round-trips")
+    }
+    let invalidPlacement = try JSONDecoder().decode(Preferences.self, from: Data(#"{"companionPlacement":"invalid"}"#.utf8))
+    try expect(invalidPlacement.companionPlacement == .above, "Invalid placement falls back safely")
 }
 
 func testShortcutValidation() throws {

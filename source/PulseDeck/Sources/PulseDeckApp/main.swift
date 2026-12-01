@@ -37,6 +37,10 @@ final class PulseDeckDelegate: NSObject, NSApplicationDelegate {
             onQuit: { NSApplication.shared.terminate(nil) })
         overlay.show()
         model.start()
+        if ProcessInfo.processInfo.environment["CI"] == "true",
+           CommandLine.arguments.contains("--capture-companions") {
+            showPreferences(.companions)
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {

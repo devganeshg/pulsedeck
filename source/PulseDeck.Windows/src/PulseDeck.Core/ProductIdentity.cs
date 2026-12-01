@@ -3,7 +3,7 @@ namespace PulseDeck.Core;
 public static class ProductIdentity
 {
     public const string AppName = "PulseDeck";
-    public const string Version = "1.0.4";
+    public const string Version = "1.0.5";
     public const string HelperFileName = "pulsedeck-hook.exe";
     public const string SupportDirectoryName = "PulseDeck";
     public const string OwnedMarker = "--pulsedeck-owned=v1";

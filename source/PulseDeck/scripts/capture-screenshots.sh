@@ -1,5 +1,5 @@
 #!/bin/bash
-# CI-only: seeds demo sessions, launches PulseDeck, and captures the overlay (card and capsule).
+# CI-only: seeds demo sessions and captures the card, capsule and companion gallery.
 # Writes to the current user's PulseDeck store and preferences, so never run it on a personal machine.
 set -euo pipefail
 
@@ -54,12 +54,14 @@ SWIFT
 }
 
 capture() { # name
-    "$APP/Contents/MacOS/PulseDeck" &
+    local name="$1"
+    shift
+    "$APP/Contents/MacOS/PulseDeck" "$@" &
     local pid=$!
     sleep 10
     read -r id x y w h < <(window_info) || { echo "PulseDeck window not found" >&2; kill "$pid"; exit 1; }
-    /usr/sbin/screencapture -x -o -l"$id" "$OUT/macos-$1.png"
-    /usr/sbin/screencapture -x -R"$((x - 40)),$((y - 40)),$((w + 80)),$((h + 80))" "$OUT/macos-$1-desktop.png"
+    /usr/sbin/screencapture -x -o -l"$id" "$OUT/macos-$name.png"
+    /usr/sbin/screencapture -x -R"$((x - 40)),$((y - 40)),$((w + 80)),$((h + 80))" "$OUT/macos-$name-desktop.png"
     kill "$pid"
     wait "$pid" 2>/dev/null || true
     sleep 2
@@ -67,6 +69,7 @@ capture() { # name
 
 /usr/bin/defaults delete "$DOMAIN" 2>/dev/null || true
 capture card
-/usr/bin/defaults write "$DOMAIN" preferences.v1 -data "$(printf '{"compact":true}' | /usr/bin/xxd -p | tr -d '\n')"
+/usr/bin/defaults write "$DOMAIN" preferences.v1 -data "$(printf '{"compact":true,"companionPet":"robot","companionPlacement":"above","companionSize":"large","companionAnimations":false}' | /usr/bin/xxd -p | tr -d '\n')"
 capture capsule
+capture companions --capture-companions
 ls -la "$OUT"

@@ -31,17 +31,23 @@ When several Claude Code sessions run in parallel, it's easy to miss the one tha
 - **Waiting sessions at a glance:** permission requests in red, finished turns in yellow, with project, host and how long each has waited.
 - **Live system pulse:** CPU and memory with green / yellow / red thresholds (macOS also shows GPU, frequency and temperature when the hardware exposes them; unavailable sensors show "—", never a guessed value).
 - **Stays out of your way:** compact capsule mode, adjustable opacity, and a click-through mode (**⌘⇧M** on macOS, **Ctrl+Shift+M** on Windows) that lets clicks pass to the window below.
-- **Make it yours:** choose your own picture for the overlay header, or keep the PulseDeck logo. On macOS, choose a compact-capsule companion in Settings; it rests after 90 seconds of inactivity and respects Reduce Motion.
+- **Make it yours:** choose your own overlay picture, or keep the PulseDeck logo. On macOS, the **Companions** tab offers ten characters, categorized previews, placement and size options, and an animation toggle. Companions walk above or beside the capsule, greet you on click, rest after inactivity, and respect Reduce Motion.
 - **Safe Claude Code integration:** hooks are installed only after you review a preview and confirm. Only PulseDeck's own entries are added or removed; your other settings and hooks stay untouched.
 - **Private by design:** everything stays on your machine. No network service, no telemetry, and prompts or tool output are never stored.
 
 ## Screenshots
 
-**Compact capsule:** CPU, memory and the waiting count in one line.
+**Compact capsule:** Windows shows CPU, memory and waiting sessions; macOS shows CPU, GPU and running Claude processes, with an optional companion above or beside the readings.
 
 | Windows | macOS |
 |---|---|
-| <img alt="Windows compact capsule" src=".github/screenshots/windows-capsule.png" width="240"> | <img alt="macOS compact capsule" src=".github/screenshots/macos-capsule.png" width="300"> |
+| <img alt="Windows compact capsule" src=".github/screenshots/windows-capsule.png" width="240"> | <img alt="macOS compact capsule with an above-capsule Robot companion" src=".github/screenshots/macos-capsule.png" width="380"> |
+
+**macOS Companions gallery:** original Robot, Penguin and Jelly characters alongside seven animals. Browse categories, preview animations on hover, and choose placement, size or a static companion.
+
+<p align="center">
+  <img alt="macOS Companions gallery with character previews and placement, size and animation controls" src=".github/screenshots/macos-companions.png" width="580">
+</p>
 
 <p align="center">
   <img alt="Settings with the hook install preview on Windows" src=".github/screenshots/windows-settings.png" width="620"><br>
@@ -80,6 +86,8 @@ cp -R dist/PulseDeck.app /Applications/
 
 Launch PulseDeck, open its menu-bar item → **Settings** → **Install hooks** → review the preview → **Confirm**, then restart Claude Code or run `/hooks`.
 
+For companions, enable **Settings → Compact capsule** and open the **Companions** tab. Choose **Above capsule**, **Beside capsule**, or **Hidden**, then a character and size. Click the character to greet it when click-through is off. Quit any older running copy before launching an updated build.
+
 ### Verify your download
 
 Every release file is built by this repository's public [GitHub Actions workflow](.github/workflows/build.yml) and comes with a signed [build attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) and a checksum. To confirm a download is exactly what this repo built:
@@ -112,12 +120,13 @@ The Windows core logic and tests also run on macOS/Linux with `dotnet test sourc
 
 ## Project status
 
-PulseDeck works and is covered by automated tests on both platforms: 258 macOS tests plus packaging checks, and 86 Windows tests plus a published-hook smoke test and an app launch with screenshots in CI.
+PulseDeck works and is covered by automated tests on both platforms: 260 macOS tests plus packaging checks, and 86 Windows tests plus a published-hook smoke test and an app launch with screenshots in CI.
 
 Known limitations:
 
 - Builds are not signed with a paid developer certificate yet, so the first launch shows a warning: on macOS use **System Settings → Privacy & Security → Open Anyway**, and on Windows SmartScreen choose **More info → Run anyway**. Every download can be verified, see [Verify your download](#verify-your-download).
 - GPU, frequency and temperature readings depend on what the hardware exposes; unavailable values show "—". Windows currently shows CPU and memory only.
+- The Companions gallery and character interactions are currently macOS-only. GPU utilization is system-wide, not a per-app measurement.
 - Global hotkeys, notifications, multi-monitor placement and returning to the exact VS Code window still benefit from more real-world testing. Please [open an issue](https://github.com/devganeshg/pulsedeck/issues) if something misbehaves.
 
 ## Repository layout

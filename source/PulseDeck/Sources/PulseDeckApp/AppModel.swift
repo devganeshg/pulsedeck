@@ -17,7 +17,7 @@ final class AppModel: ObservableObject {
     @Published var preferencesTab = PreferencesTab.settings
     let loginItem = LoginItemService()
     private var hotkey: GlobalHotKey?
-    enum PreferencesTab: Hashable { case settings, diagnostics }
+    enum PreferencesTab: Hashable { case settings, companions, diagnostics }
     var samplerDiagnostics: MetricCoordinator.Diagnostics? { coordinator?.diagnostics }
     @Published private(set) var sessions: [SessionRecord] = []
     @Published private(set) var sessionStoreError: String?

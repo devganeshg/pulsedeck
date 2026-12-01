@@ -54,7 +54,7 @@ expected = {
     "CFBundleIdentifier": "local.pulsedeck.app", "CFBundleExecutable": "PulseDeck",
     "CFBundleName": "PulseDeck", "CFBundleDisplayName": "PulseDeck", "CFBundlePackageType": "APPL",
     "CFBundleIconFile": "PulseDeck",
-    "CFBundleShortVersionString": "1.0.4", "CFBundleVersion": "104",
+    "CFBundleShortVersionString": "1.0.5", "CFBundleVersion": "105",
     "LSMinimumSystemVersion": "13.0", "LSUIElement": True,
 }
 for key, value in expected.items():

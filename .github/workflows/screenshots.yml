@@ -10,6 +10,8 @@ on:
       - branding/**
       - .github/workflows/screenshots.yml
       - source/PulseDeck/scripts/capture-screenshots.sh
+      - source/PulseDeck/Sources/PulseDeckApp/**
+      - source/PulseDeck/Sources/PulseDeckCore/Preferences.swift
       - source/PulseDeck.Windows/scripts/capture-screenshots.ps1
       - source/PulseDeck.Windows/src/PulseDeck.App/**
 
