@@ -50,6 +50,7 @@ run_step() {
     shift
     if ! "$@" >"$CACHE/$log" 2>&1; then
         printf 'Command failed; see %s\n' "$CACHE/$log" >&2
+        /usr/bin/tail -n 100 "$CACHE/$log" >&2
         return 1
     fi
 }
