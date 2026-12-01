@@ -195,7 +195,7 @@ private struct CapsuleCompanion: View {
             let frame = CompanionAnimation.frame(elapsed: sampleDate.timeIntervalSinceReferenceDate,
                                                   idleSeconds: idle, reduceMotion: reduceMotion || !animationsEnabled,
                                                   greeting: greeting, waking: waking)
-            let position = 12 + max(0, travelWidth - artworkWidth - 24) * frame.progress
+            let position: CGFloat = 12 + max(0, travelWidth - artworkWidth - 24) * CGFloat(frame.progress)
             Button { interaction.greetingStartedAt = Date() } label: {
                 CompanionArtwork(pet: pet, pose: frame.pose,
                                  alternate: greeting ? (!reduceMotion && animationsEnabled && Int(context.date.timeIntervalSinceReferenceDate) % 2 == 0) : frame.alternate,
